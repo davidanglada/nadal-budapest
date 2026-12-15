@@ -39,12 +39,13 @@ const days=[
 ['17:30','Projecció de Sant Esteve','Situeu-vos de cara a la façana, a la part posterior de la plaça. Hi ha projeccions cada mitja hora. El mercat tanca a les 20 h.','Szent István tér'],
 ['Vespre','Creuer pel Danubi','Ideal cap a les 19 h. Deixeu marge per anar al moll correcte i arribeu-hi 30 minuts abans. Busqueu una cabina climatitzada amb coberta exterior.',null,2,'Hora pendent']]],
 ['Ds','Els miradors de Buda',14,[
-['09:30','Bastió dels Pescadors','Bus 16 des de Deák fins a Szentháromság tér. Comenceu pels arcs amb vistes al Parlament abans dels grups.','Halászbástya'],
+['08:00','Esmorzar al New York Café','Erzsébet körút 9–11. Cafè i pastís al saló històric. Comproveu l’obertura festiva i reserveu per a quatre. Si hi ha massa cua a les 8.30 h, feu un esmorzar ràpid. Cap a les 9.10 h, aneu a Blaha Lujza tér per agafar l’M2 fins a Deák.','New York Café Budapest',null,'Proposta · Pendent de taula'],
+['10:00','Bastió dels Pescadors','Bus 16 des de Deák fins a Szentháromság tér. Comenceu pels arcs amb vistes al Parlament abans dels grups.','Halászbástya'],
 ['10:45','Església de Maties','Fixeu-vos en les teules de colors. Si hi ha ofici, continueu pels carrers d’Úri i Tárnok.','Mátyás templom'],
 ['12:00','Patis del castell','Seguiu fins al palau i la terrassa sobre el riu. Si hi ha obres, seguiu els desviaments locals.','Budavári Palota'],
 ['13:15','Dinar i descans','Porteu entrepans de reserva. Trieu on dinar segons el punt de trobada del tour.'],
 ['16:00','Misterios y leyendas','Sigueu al punt indicat al bo a les 15.40 h. Porteu guants i calçat amb bona sola.',null,3,'Reservat'],
-['19:30','Una copa al barri jueu','Si obre i encara us ve de gust, entreu a Szimpla Kert. Demà toca matinar.','Szimpla Kert']]],
+['Vespre','Ambient de Nadal al barri jueu','Si teniu energia, consulteu la festa d’Instant-Fogas. Demà toca matinar i deixem Szimpla per al dia 28.','Instant Fogas']]],
 ['Dg','Tres pobles del Danubi',15,[
 ['Tot el dia','Excursió amb Civitatis','Porteu document d’identitat, aigua, esmorzar i alguna cosa per picar. Mana l’horari del bo. L’ordre de les parades pot canviar.',null,4,'Reservat'],
 ['01','Esztergom','Des de l’esplanada de la basílica es veu l’altra riba, ja a Eslovàquia. L’accés a l’interior pot dependre dels oficis.','Esztergomi Bazilika Hungary'],

@@ -2,7 +2,7 @@ links['Banys · Nadal']='https://www.szechenyibath.hu/christmas-opening-hours'
 const places=[
 ['Cirkusz','Dob utca 25','Esmorzar','€€','Ous Benedict i cafè de torrador. Aneu-hi amb temps per si hi ha cua.'],
 ['à table!','Wesselényi utca 9','Esmorzar · Ràpid','€','Croissant i cafè per emportar abans de sortir cap a Buda.'],
-['New York Café','Erzsébet körút 9–11','Esmorzar','€€€','Per veure el saló daurat amb un cafè i pastís. Reviseu carta i cues abans de decidir.'],
+['New York Café','Erzsébet körút 9–11','Esmorzar','€€€','Per veure el saló daurat amb un cafè i pastís. Proposta per al 26 a les 8 h. Mireu si hi ha taula per a quatre.','New York Café'],
 ['Frici Papa','Király utca 55','Dinar · Menú · Sopar','€','Cuina casolana en una kifőzde, una casa de menjars. Pregunteu pel napi menü del dia.'],
 ['Menza','Liszt Ferenc tér 2','Dinar · Menú · Sopar','€€','Sopes, plats hongaresos i ambient retro. Mireu si fan menú de migdia el 28.'],
 ['ARAZ','Dohány utca 42–44','Dinar · Nadal','€€€','Dia 25 de 12 a 15 h. 23.500 Ft per adult, 94.000 Ft per quatre. Comproveu el val abans de sortir.','ARAZ'],
@@ -14,6 +14,7 @@ const places=[
 ['Mazel Tov','Akácfa utca 47','Sopar · Bars','€€','Pati cobert, hummus i plats per compartir. Millor amb reserva per a quatre.'],
 ['Szimpla Kert','Kazinczy utca 14','Bars','€€','Primera opció per conèixer un ruin pub. Recorreu les sales plenes de mobles recuperats. Millor d’hora.'],
 ['Instant-Fogas','Akácfa utca 49–51','Bars','€€','Per allargar la nit i ballar en sales diferents. Mireu el programa abans d’anar-hi.'],
+['FIRST Craft Beer & BBQ','Dob utca 3','Sopar · Bars','€€','Cervesa artesana local de barril i barbacoa.','FIRST'],
 ['SPAR market','Szobránc utca 18–22','Supermercats · Nadal','€','Horari publicat del 24 de 6 a 14 h i del 25 i 26 de 8 a 20 h. Fora del centre. Tel. +36 20 747 5564.','SPAR Szobránc'],
 ['City SPAR','Budapest Airport Terminal 2B','Supermercats','€','Primera comprovació a arribades. Sense horari nadalenc verificat ni garantia de trobar tots els ingredients.'],
 ['Lidl','Rákóczi út 48–50','Supermercats','€','A prop de Blaha Lujza tér. Deixeu-lo per reposar a partir del 27. No compteu amb l’horari ordinari el 24.'],
