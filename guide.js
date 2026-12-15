@@ -14,11 +14,11 @@ Object.assign(links,{
 'Omorovicza':'https://www.omorovicza.com/pages/budapest-institute',
 'Szentendre':'https://szentendre.hu/hirek/kultura/varoskartya-elfogadohelyek-edesszentendre'
 })
-Object.assign(pages,{avisos:'Avisos',excursio:'Excursió',bars:'Ruin pubs i cervesa',tapes:'Per picar',cosmetics:'Cosmètica'})
+Object.assign(pages,{maleta:'Maleta',avisos:'Avisos',excursio:'Excursió',bars:'Ruin pubs i cervesa',tapes:'Per picar',cosmetics:'Cosmètica'})
 const navlink=(key,label)=>`<a href="#${key}">${label||pages[key]} →</a>`
 function navBP(p){
 const tab=(k,t)=>`<a href="#${k}" class="${p===k?'active':''}">${t}</a>`
-return ['inici','agenda','avisos','excursio'].map(k=>tab(k,pages[k])).join('')+`<details class="more"><summary>Més ▾</summary><div>${['plats','tapes','locals','bars','regals','cosmetics','transport','videos','mercats','compra'].map(k=>tab(k,pages[k]||({mercats:'Mercats',compra:'Compra del 24'})[k])).join('')}</div></details>`}
+return ['inici','agenda','avisos','excursio'].map(k=>tab(k,pages[k])).join('')+`<details class="more"><summary>Més ▾</summary><div>${['maleta','plats','tapes','locals','bars','regals','cosmetics','transport','videos','mercats','compra'].map(k=>tab(k,pages[k]||({mercats:'Mercats',compra:'Compra del 24'})[k])).join('')}</div></details>`}
 document.addEventListener('click',e=>{const m=$('.more');if(m&&(!m.contains(e.target)||e.target.closest('a')))m.open=false})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.more')?.open){$('.more').open=false;$('.more summary').focus()}})
 const reminders=[
@@ -34,7 +34,7 @@ let entries=reminders.map(([d,n,t,k,link,id],i)=>day&&day!==d?'':card(n,t,ref(li
 if(!entries.length)return ''
 return `<div class="section notice"><small>Abans de sortir</small><h2>${day?'Avisos del dia':'Què falta reservar?'}</h2><p>Comproveu els correus abans de comprar. Marcar «Revisat» només actualitza aquest navegador. No fa cap reserva ni envia notificacions.</p>${grid(entries,'two')}</div>`}
 function pending(){let a=reminders.filter((r,i)=>!done(i)&&r[3]!=='Opcional');return `<div class="box row"><div><small>Reserves · ${a.length} per revisar</small><h3>${a.length?a.map(r=>r[1].split(' · ')[0]).join(' · '):'Revisió completada'}</h3></div><a class="btn dark" href="#avisos">Veure avisos →</a></div>`}
-function explore(){return `<div class="wrap">${pending()}<div class="actions">${['excursio','bars','tapes','cosmetics','plats','locals','regals','transport'].map(k=>navlink(k)).join('')}</div></div>`}
+function explore(){return `<div class="wrap">${pending()}<div class="actions">${['maleta','excursio','bars','tapes','cosmetics','plats','locals','regals','transport'].map(k=>navlink(k)).join('')}</div></div>`}
 Object.assign(links,{
 'Capella Bakócz':'https://visitesztergom.hu/wp-content/uploads/2023/04/varhegy2022_EN.pdf#page=10',
 'Basílica':'https://bazilika-esztergom.hu/opening-hours',
@@ -94,4 +94,42 @@ card('Helia-D Classic','Crema hidratant hongaresa amb extracte de tija de gira-s
 card('Sabó de lavanda','Busqueu levendula szappan i pregunteu per l’origen de Tihany, al llac Balaton. Millor en pastilla si viatgeu amb equipatge de mà.',map('Vörösmarty tér')+check('gift8','Comprat'),'','Artesania · 28 des.'),
 card('Omorovicza','Cosmètica de gamma alta inspirada en les aigües termals de Budapest. Pregunteu per la boira facial Queen of Hungary Mist en format de viatge. Botiga a Andrássy út 45.',map('Omorovicza Andrássy út 45')+ref('Omorovicza')+check('gift13','Comprat'),'','€€€ · Aigua termal')])}<div class="box">Confirmeu horaris i estoc abans d’anar-hi. El dia 28 és la millor ocasió per fer les compres després del Parlament.<div class="actions">${navlink('regals')}</div></div>`}
 
-function dayLinks(n){let arr={24:['tapes','compra'],25:['mercats'],26:['bars','tapes'],27:['excursio','regals'],28:['cosmetics','bars'],29:['transport']}[n];return '<div class="actions jump">'+arr.map(k=>navlink(k,({compra:'Compra',mercats:'Mercats',excursio:'Guia dels tres pobles'})[k])).join('')+(reminders.some(r=>r[0]===n)?navlink('avisos','Revisar reserves'):'')+'</div>'}
+function dayLinks(n){let arr={24:['maleta','tapes','compra'],25:['mercats'],26:['bars','tapes'],27:['excursio','maleta','regals'],28:['maleta','cosmetics','bars'],29:['maleta','transport']}[n];return '<div class="actions jump">'+arr.map(k=>navlink(k,({compra:'Compra',mercats:'Mercats',excursio:'Guia dels tres pobles'})[k])).join('')+(reminders.some(r=>r[0]===n)?navlink('avisos','Revisar reserves'):'')+'</div>'}
+
+// Una llista per persona i una sola llista compartida en aquest navegador.
+const carry=[
+['A mà per al vol','24 i 29 des.',['DNI o passaport vigent, també per al Parlament','Targeta d’embarcament disponible a l’app','Targeta sanitària europea i dades de l’assegurança, si en teniu','Cartera i targeta de pagament','Mòbil, carregador i cable','Medicació habitual per a tot el viatge']],
+['Roba per a sis dies','Inclou el que porteu posat',['Abric càlid que protegeixi del vent i la pluja','2 samarretes tèrmiques i 3 de màniga llarga','2 jerseis que es puguin combinar per capes','2 pantalons còmodes i unes malles tèrmiques','6 mudes i 6 parells de mitjons, alguns de gruixuts','Pijama i sabatilles per al pis','Gorro, bufanda i guants per al creuer','Calçat còmode i impermeable amb bona sola','Una camisa o peça de vestir per a ARAZ i el New York Café']],
+['Necesser','Formats petits',['Raspall de dents i desodorant','Crema hidratant i protector labial','Pinta i productes d’higiene personal','Ulleres o lentilles i estoig, si en feu servir']],
+['Excursió dels tres pobles','27 des. · Prepareu-ho la nit abans',['Motxilla petita amb document d’identitat','Ampolla reutilitzable i alguna cosa per picar','Impermeable plegable i mitjons de recanvi per al castell']],
+['Banys Széchenyi','28 des. · Prepareu-ho en tornar del tour',['Banyador','Xancletes de bany','Tovallola de microfibra','Bossa impermeable per a la roba mullada','Muda seca per anar després al Parlament','Casquet si voleu fer servir la piscina de natació']]]
+const sharedBag=[
+['Documents i tecnologia','Una persona se n’encarrega',['Comproveu l’equipatge contractat dels quatre en cada vol','Descarregueu al mòbil els comprovants i els punts de trobada','Deseu les instruccions d’entrada a l’apartament fora de la web pública','Bateria externa carregada i cables compatibles']],
+['Per al pis i les sortides','Per compartir',['Pasta de dents, gel i xampú si no n’hi ha al pis','Bossa plegable per a la compra del 24','Bosses per a roba bruta i calçat','Un parell de paraigües compactes','Espai lliure per a massapà, paprika i records']],
+['Abans de tornar','29 des. · Abans de les 9.45 h',['Deixeu assecar els banyadors i les tovalloles la nit del 28','Reviseu endolls, calaixos, bany i nevera','Protegiu la ceràmica entre la roba i reviseu els líquids','Comproveu documents, targetes d’embarcament i claus del pis']]]
+links['Equipatge de Ryanair']='https://help.ryanair.com/hc/es-es/articles/12888036565521-Pol%C3%ADtica-de-equipaje-de-Ryanair'
+function packing(arg){
+const who=['1','2','3','4'].includes(arg)?arg:'1'
+const boxes=(groups,key)=>groups.map(([name,when,items],j)=>`<article class="pad"><small>${when}</small><h3>${name}</h3>${items.map((item,k)=>check('bag-'+key+'-'+j+'-'+k,item)).join('')}</article>`).join('')
+return title('Fem la maleta','24–29 de desembre · 5 nits')+`<p>Trieu un número per a cadascú. Les quatre llistes personals són independents. La llista de grup és comuna dins d’aquest navegador i no se sincronitza entre mòbils. Deixeu sense marcar el que no necessiteu.</p>
+<div class="actions">${[1,2,3,4].map(n=>`<a href="#maleta-${n}" class="btn ${n==who?'active':''}" ${n==who?'aria-current="page"':''}>Persona ${n}</a>`).join('')}</div>
+<div class="box"><div class="row"><b>Persona ${who}</b><output id="bagCount"></output></div><progress id="bagProgress" aria-label="Maleta personal" style="width:100%;accent-color:#133d3c"></progress><div class="actions"><button data-jump="groupBag">Maleta de grup ↓</button><button id="bagPending" aria-pressed="false">Només pendents</button></div></div>
+<div class="grid two" id="ownBag">${boxes(carry,who)}<article class="pad"><small>Abans de tancar la maleta</small><h3>Què cap a la cabina?</h3><p>Ryanair inclou una bossa petita de 40 × 30 × 20 cm per persona, sota el seient. Comproveu si heu contractat equipatge addicional. Si aneu justos d’espai, viatgeu amb l’abric i el calçat més voluminós posats.</p><div class="actions">${ref('Equipatge de Ryanair')}${ref('Széchenyi')}</div></article></div>
+<section class="section" id="groupBag" style="scroll-margin-top:110px"><small>Una sola llista per als quatre</small><h2>Maleta de grup</h2><output id="sharedCount"></output><div class="grid two">${boxes(sharedBag,'group')}</div></section><div class="actions">${navlink('agenda-24','Dia d’arribada')}${navlink('excursio')}${navlink('agenda-28','Dia dels banys')}</div>`}
+function updateBags(){
+if(!$('#bagPending'))return
+const pending=$('#bagPending').getAttribute('aria-pressed')==='true'
+for(const [id,count] of [['ownBag','bagCount'],['groupBag','sharedCount']]){
+const items=[...$('#'+id).querySelectorAll('input[type=checkbox]')],n=items.filter(x=>x.checked).length
+$('#'+count).textContent=n+' de '+items.length+' preparats'
+if(id==='ownBag'){ $('#bagProgress').max=items.length;$('#bagProgress').value=n }
+items.forEach(x=>x.closest('label').style.display=pending&&x.checked?'none':'')
+$('#'+id).querySelectorAll('article').forEach(el=>{const left=el.querySelector('input:not(:checked)');el.style.display=pending&&!left?'none':''})
+}}
+document.addEventListener('change',e=>{if(e.target.dataset.save?.startsWith('bag-'))updateBags()})
+document.addEventListener('click',e=>{
+if(e.target.dataset.jump==='groupBag')$('#groupBag').scrollIntoView()
+if(e.target.id!=='bagPending')return
+let active=e.target.getAttribute('aria-pressed')!=='true'
+e.target.setAttribute('aria-pressed',String(active));e.target.textContent=active?'Veure-ho tot':'Només pendents';updateBags()
+})

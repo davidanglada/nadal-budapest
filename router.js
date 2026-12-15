@@ -3,6 +3,7 @@ if(dialog.open)dialog.close()
 let [p,arg]=location.hash.slice(1).split('-');try{arg=decodeURIComponent(arg)}catch{arg=""}if(!Object.hasOwn(pages,p)&&!['mercats','compra','entrades','fonts'].includes(p))p='inici'
 $('nav').innerHTML=navBP(p)
 let body=''
+if(p==='maleta')body=packing(arg)
 if(p==='avisos')body=alerts()+'<div class="box"><h3>Ja reservat</h3>Misterios y leyendas el 26 a les 16 h, excursió amb castell el 27 i Parlament el 28 a les 14.30 h. Reviseu només els punts de trobada i l’hora de sortida del 27.<div class="actions">'+navlink('entrades','Consultar reserves')+'</div></div>'
 if(p==='bars')body=bars()
 if(p==='cosmetics')body=beauty()
@@ -23,6 +24,7 @@ if(p==='regals')body=body.replace('<div class="grid','<a class="btn dark" href="
 if(p==='plats'||p==='locals')body=body.replace('<div class="filters">','<div class="actions">'+navlink('tapes')+navlink('bars')+'</div><div class="filters">')
 if(p==='entrades')body=pending()+body
 main.innerHTML=p==='inici'?body:'<div class="wrap section">'+body+'</div>'
+if(p==='maleta')updateBags()
 if(p==='locals')filter(places.map(([n,a,c,cost,d,k])=>[card(n,a+'<br>'+d,map(a)+(k?ref(k):''),'',cost+' · '+c),c]),['Tots','Esmorzar','Dinar','Sopar','Menú','Ràpid','Dempeus','Nadal','Bars','Supermercats'],arg)
 if(p==='plats')filter(food.map(([i,n,d,c])=>[card(n,d,'',photo(i,n),c),c]),['Tots','Salat','Dolç'])
 if(p==='transport'){let el=$('#rides');el.oninput=()=>{let n=el.valueAsNumber;$('output').textContent=el.validity.valid&&Number.isInteger(n)?`Per a quatre, ${(n*2000).toLocaleString('ca')} Ft en senzills o 11.000 Ft en abonaments de 24 h. ${n>=6?'Guanya l’abonament.':'Guanyen els senzills.'}`:'Indiqueu entre 0 i 60 viatges.'};el.oninput()}
