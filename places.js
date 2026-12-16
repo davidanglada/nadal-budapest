@@ -18,7 +18,7 @@ const places=[
 ['SPAR market','Szobránc utca 18–22','Supermercats · Nadal','€','Horari publicat del 24 de 6 a 14 h i del 25 i 26 de 8 a 20 h. Fora del centre. Tel. +36 20 747 5564.','SPAR Szobránc'],
 ['City SPAR','Budapest Airport Terminal 2B','Supermercats','€','Primera comprovació a arribades. Sense horari nadalenc verificat ni garantia de trobar tots els ingredients.'],
 ['Lidl','Rákóczi út 48–50','Supermercats','€','A prop de Blaha Lujza tér. Deixeu-lo per reposar a partir del 27. No compteu amb l’horari ordinari el 24.'],
-['Manna ABC','Podmaniczky utca 1–3','Supermercats','€€','Per a una compra petita prop de Nyugati. Confirmeu l’horari especial abans de desplaçar-vos-hi.']]
+['Manna ABC','Podmaniczky utca 1–3','Supermercats · Nadal','€€','Pla B al centre. L’avís de Manna indica que el 24 de desembre obren fins a les 14 h, però no especifica l’any. Truqueu abans de sortir de l’aeroport per confirmar l’horari del 2026.<div class="actions"><a href="tel:+36709328714">Trucar al Manna · +36 70 932 8714</a></div>','Manna ABC']]
 const gifts=[
 ['Paprika de Szeged o Kalocsa','Édesnemes és dolça i csípős pica. Trieu un sobre opac ben tancat amb origen hongarès.'],
 ['Szaloncukor','Barregeu bombons de massapà, coco i gelea. A les botigues busqueu la secció de Nadal.'],

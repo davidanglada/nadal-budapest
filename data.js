@@ -2,6 +2,7 @@ const links={
 'Vörösmarty Classic Xmas':'https://vorosmartyclassicxmas.hu/en/opening-hours',
 'Advent Bazilika':'https://adventbazilika.hu/en',
 'Projeccions':'https://adventbazilika.hu/programok',
+'Manna ABC':'https://mannaabc.hu/boltok/podmaniczky-utca/',
 'SPAR Szobránc':'https://www.spar.hu/uzletek/spar-market-budapest-1149-szobranc-u-18-22',
 'ARAZ':'https://araz.hu/en/christmas-brunch-on-the-25th',
 'ARAZ · val':'https://voucher.araz.hu/en/vouchers/christmas-brunch-on-the-25th',
@@ -27,7 +28,7 @@ const tickets=[
 const days=[
 ['Dj','Arribada i nit de Nadal',17,[
 ['08:35','Aterratge a Budapest','Després de recollir les maletes, busqueu el City SPAR a arribades de la T2B. Horari festiu sense confirmar.','Budapest Airport Terminal 2B',0,'Vol previst'],
-['09:30','Primer, la compra','Si cal, aneu directes al SPAR de Szobránc amb taxi. Tanca a les 14 h. Confirmeu abans si podeu deixar les maletes i fer servir la nevera. Si no hi ha fred, ajorneu la carn o trieu conserva.','Szobránc utca 18-22'],
+['09:30','Primer, la compra','Si el City SPAR és tancat, truqueu al Manna ABC de Podmaniczky utca 1–3. L’avís de tancament a les 14 h no indica l’any. Si confirma que obre, aneu directament al centre. Si no ho podeu confirmar, el SPAR de Szobránc anuncia de 6 a 14 h. Confirmeu que podeu deixar les maletes i refrigerar la compra.','Podmaniczky utca 1-3'],
 ['11:45','Vörösmarty tér','Dineu a les parades abans de les 14 h. Compartiu un lángos i seguiu els llums de Fashion Street fins a Deák. Si aneu tard, prioritzeu la compra.','Vörösmarty tér'],
 ['13:30','Advent Bazilika','Passeu per la plaça de Sant Esteve fins a les 15 h. Si encara hi ha energia, continueu per Zrínyi utca fins al pont de les Cadenes.','Szent István tér'],
 ['16:00','Tornada tranquil·la','Torneu d’hora a peu si és possible. Després de la matinada, deixeu el tour per un altre dia.'],
