@@ -61,13 +61,39 @@ const restaurantInfo={
   ]
 }
 const geo=[[47.498421,19.061576],[47.4968,19.0615],[47.498678,19.070464],[47.50237,19.063729],[47.503961,19.06277],[47.4968,19.066734],[47.496727,19.063549],[47.503159,19.055227],[47.49659,19.05066],[47.50078,19.053],[47.503462,19.048057],[47.500231,19.065616],[47.49693,19.063313],[47.50056,19.065161],[47.496568,19.05955]]
+const moreDining=[
+['Ramazuri','Úri utca 30','Dinar · Sopar','€€€','Al castell de Buda, per al 26 si voleu dinar asseguts.','8.940','Pollastre a la paprika amb nyoquis de mantega','https://ramazuri.com/en/menu',47.500937,19.032562],
+['Pest-Buda Bistro','Fortuna utca 3','Esmorzar · Dinar · Sopar','€€€','Al barri del castell, a prop del bastió.','7.000–11.000','Escalopa arrebossada amb guarnició','https://www.budacastle.hu/where-to-eat/pest-buda-bistro/',47.503316,19.032329],
+['Madal Café','Alkotmány utca 4','Esmorzar · Ràpid','€','Al costat del Parlament, per fer una pausa curta el 28.','1.400–2.800','Cafè amb llet i una peça de pastisseria','https://madalcafe.hu/contact/',47.507417,19.049133],
+['Tüköry Étterem','Hold utca 15','Dinar · Sopar','€€','A prop del Parlament. Deixeu marge per al control d’entrada.','3.500–6.500','Gulash i una guarnició per compartir','https://tukoryetterem.hu/kapcsolat/',47.505193,19.052564],
+['Városliget Café','Olof Palme sétány 5','Dinar · Sopar','€€','Al parc de la ciutat. Opció de dinar lleuger després dels banys.','3.590','Sopa de gulash de vedella amb pasta','https://varosligetcafe.hu/en/etlap-angol/',47.514489,19.080182],
+['Paprika Vendéglő','Dózsa György út 72','Dinar · Sopar','€€','A tocar de Városliget. Millor per a un àpat sense presses.','4.990','Pollastre a la paprika amb galuska','https://www.paprikavendeglo.hu/en/menu/',47.508849,19.083045],
+['Gettó Gulyás','Wesselényi utca 18','Dinar · Sopar','€€','Guisats al barri jueu, a prop de Szimpla Kert.','4.490','Pollastre de pagès amb paprika i pasta a l’ou','https://gettogulyas.hu/en/menu/',47.497421,19.062614],
+['Kőleves','Kazinczy utca 37–41','Dinar · Sopar','€€','Cuina jueva de temporada al barri dels ruin pubs.','4.500–8.000','Sopa amb boletes de matzà o cholent, un guisat de llegums','https://kolevesvendeglo.hu/en/restaurant/',47.499072,19.061279],
+['Belvárosi Disznótoros','Károlyi utca 17','Dinar · Ràpid · Dempeus','€','Taulell de carns prop de Ferenciek tere. Pregunteu si cobren per pes.','2.500–4.500','Botifarra a la graella, mostassa i cogombrets','https://belvarosidisznotoros.hu/kapcsolat/',47.491524,19.057768],
+['Két Szerecsen','Nagymező utca 14','Esmorzar · Dinar · Menú · Sopar','€€','A prop de l’Òpera. Pregunteu pel menú de migdia els feiners.','4.000–7.500','Menú del dia o esmorzar amb ous i cafè','https://www.ketszerecsen.hu/',47.502841,19.060849],
+['Espresso Embassy','Arany János utca 15','Esmorzar · Ràpid','€','Entre la basílica i el Danubi. Una parada curta per entrar en calor.','1.500–3.000','Cafè de filtre i brioixeria','https://espressoembassy.hu/index_en.html',47.501992,19.049752],
+['Café Gerbeaud','Vörösmarty tér 7–8','Esmorzar · Berenar','€€€','Al costat del mercat de Nadal de Vörösmarty.','4.500–8.000','Cafè i una porció de zserbó amb nous, albercoc i xocolata','https://gerbeaud.hu/en/our-selection/',47.497007,19.050339]]
+for(const [n,a,c,k,info,price,dish,url,lat,lng] of moreDining){
+ restaurantInfo[n]=[price,dish];geo.push([lat,lng]);links[n]=url
+ places.splice(places.findIndex(x=>x[2].includes('Supermercats')),0,[n,a,c,k,info,n])
+}
+const fees={'Hungarikum Bisztró':15,'Ramazuri':15,'Városliget Café':15,'Gettó Gulyás':12}
+restaurantInfo['Hungarikum Bisztró'][1]='Cuixa d’ànec cruixent amb patata i col'
+const eurRate=365.70
+function diningPrice(n){
+ const [value]=restaurantInfo[n],fee=fees[n]||0
+ const huf=value.split('–').map(x=>Number(x.replaceAll('.',''))*(1+fee/100))
+ const price=count=>huf.map(x=>(x*count/eurRate).toLocaleString('ca-ES',{minimumFractionDigits:2,maximumFractionDigits:2})).join('–')+' €'
+ return `<span class="budget" style="display:block;margin:9px 0;color:#153d3c;line-height:1.55"><b style="color:#a3392c">${price(1)}</b> per persona<br><b>${price(4)}</b> entre tots quatre<br><span style="font-size:13px">${value} Ft${fee?' + '+fee+'% de servei ja inclòs en euros':''}</span></span>`
+}
 const diningKeys=Object.keys(restaurantInfo)
-function diningMap(){return `<div class="row"><small id="pins">15 llocs · Budapest</small><button id="allPins">Veure tots els punts</button></div>
-<p>Toqueu un punt per veure què demanar i com arribar-hi a peu. Preus orientatius per persona en florins. Als bars, per consumició.</p>
+function diningMap(){return `<div class="row"><small id="pins">${diningKeys.length} llocs · Budapest</small><button id="allPins">Veure tots els punts</button></div>
+<p>Toqueu un número per ampliar la zona o un símbol € per veure què demanar i com arribar-hi. Veureu el cost en euros per persona i per als quatre, amb el preu original en florins. Als bars comptem una consumició per persona.</p>
 <style>#dmap{height:clamp(355px,53vh,540px);margin:14px 0;isolation:isolate;border-radius:17px;background:#e6eee6}#dmap .leaflet-popup-content{font-size:14px;line-height:1.45}#dmap .leaflet-popup-content a{color:#175546;text-decoration:underline}#dmap .leaflet-popup-close-button{padding:0}#dmap .leaflet-control a{color:#153d3c}.dPin{font:700 13px/25px system-ui;color:white;border:2px solid white;text-align:center;border-radius:50%;box-shadow:0 2px 6px #0005}.dPin:focus{outline:3px solid black}.dPin:hover{filter:brightness(1.3)}</style>
 <div id="dmap" aria-label="Mapa de restaurants de Budapest"><p style="padding:20px">Carregant el mapa… Les fitxes i les rutes a Google Maps són a sota.</p></div>
 <div class="actions" id="prices">${['Tots els preus','€ Econòmic','€€ Mitjà','€€€ Especial'].map((t,i)=>`<button data-price="${i}" aria-pressed="${!i}" class="${i?'':'active'}">${t}</button>`).join('')}</div>
-<p class="muted">Els imports són estimacions per al plat o la combinació suggerida. Confirmeu la carta, el servei i l’horari festiu. Els supermercats només apareixen a la llista.</p>`}
+<p class="muted">Canvi del ${ext('https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.hu.html','BCE')} del 18/12/2026 · 1 € = 365,70 Ft. Els intervals són orientatius. Calculem quatre comandes iguals i només incloem el servei quan s’indica. Confirmeu la carta, el servei i l’horari festiu. Els supermercats només apareixen a la llista.</p>`}
 let loadDining,stopDining=()=>{}
 function initDining(){
 const root=$('#dmap'),results=$('.results')
@@ -81,25 +107,28 @@ for(const article of results.querySelectorAll('article')){
  article.style.display=visible?'':'none'
  if(i>=0&&visible)active.push(i)
 }
-$('#pins').textContent=active.length+' de 15 punts'
-$('#allPins').textContent=active.length===15?'Recentrar':'Mostrar els 15'
+$('#pins').textContent=active.length+' de '+diningKeys.length+' punts'
+$('#allPins').textContent=active.length===diningKeys.length?'Recentrar':'Mostrar els '+diningKeys.length
 if(!mapView)return
 layer.clearLayers();markers={}
-const occupied=[]
+const groups=[]
 for(const i of active){
- const n=diningKeys[i],[,a,,cost]=places.find(p=>p[0]===n),[value,dish]=restaurantInfo[n]
- const pos=mapView.latLngToLayerPoint(geo[i]),point=pos.clone()
- let tries=0
- while(occupied.some(v=>v.distanceTo(point)<33)&&tries++<18){
-  const angle=tries*2.4,r=32*Math.ceil(tries/8)
-  point.x=pos.x+Math.round(Math.cos(angle)*r);point.y=pos.y+Math.round(Math.sin(angle)*r)
+ const pos=mapView.latLngToLayerPoint(geo[i])
+ const near=groups.find(g=>g.pos.distanceTo(pos)<34)
+ if(near&&mapView.getZoom()<19)near.members.push(i)
+ else groups.push({pos,members:[i]})
+}
+for(const {members} of groups){
+ const i=members[0],xy=geo[i]
+ if(members.length>1){
+ const icon=L.divIcon({className:'',iconSize:[32,32],html:`<div class="dPin" style="background:#163c3b;line-height:28px">${members.length}</div>`})
+ L.marker(xy,{icon,title:members.length+' locals · Amplia'}).addTo(layer).on('click',()=>mapView.fitBounds(members.map(j=>geo[j]),{padding:[50,60],maxZoom:19,animate:false}))
+ continue
  }
- occupied.push(point)
- const xy=mapView.layerPointToLatLng(point)
- if(tries)L.polyline([geo[i],xy],{color:'#163c3b',weight:2,interactive:false}).addTo(layer)
+ const n=diningKeys[i],[,a,,cost]=places.find(p=>p[0]===n),[,dish]=restaurantInfo[n]
  const color=['','#12705b','#a74526','#633b74'][cost.length]
  const icon=L.divIcon({className:'',iconSize:[29,29],html:`<div class="dPin" style="background:${color}">${cost}</div>`})
- markers[i]=L.marker(xy,{icon,title:n+' · '+cost,alt:n}).addTo(layer).bindPopup(`<b>${n} · ${cost}</b><br>${a}<br><b>${value} Ft</b><br>${dish}<br>${ext('https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+encodeURIComponent(a+', Budapest, Hungary'),'Ruta a Google Maps')}`,{maxWidth:215,offset:[0,-10]})
+ markers[i]=L.marker(xy,{icon,title:n+' · '+cost,alt:n}).addTo(layer).bindPopup(`<b>${n} · ${cost}</b><br>${a}${diningPrice(n)}${dish}<br>${ext('https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+encodeURIComponent(a+', Budapest, Hungary'),'Ruta a Google Maps')}`,{maxWidth:235,offset:[0,-10]})
 }
 }
 const obs=new MutationObserver(refresh);obs.observe(results,{childList:true})
@@ -107,7 +136,7 @@ stopDining=()=>{obs.disconnect();mapView?.remove();stopDining=()=>{}}
 $('#prices').onclick=e=>{if(!e.target.dataset.price)return;price=+e.target.dataset.price;document.querySelectorAll('[data-price]').forEach((b,j)=>{b.classList.toggle('active',price===j);b.setAttribute('aria-pressed',String(price===j))});refresh()}
 const fit=()=>mapView?.fitBounds(geo,{padding:[36,48],maxZoom:16})
 $('#allPins').onclick=()=>{$('[data-price="0"]').click();$('input[type=search]').value='';$('[data-filter="0"]').click();fit()}
-results.onclick=e=>{const btn=e.target.closest('[data-showpin]');if(!btn)return;root.scrollIntoView({block:'center'});if(mapView){let i=+btn.dataset.showpin;mapView.setView(geo[i],17,{animate:false});markers[i]?.openPopup()}}
+results.onclick=e=>{const btn=e.target.closest('[data-showpin]');if(!btn)return;root.scrollIntoView({block:'center'});if(mapView){let i=+btn.dataset.showpin;mapView.setView(geo[i],19,{animate:false});markers[i]?.openPopup()}}
 refresh()
 if(!loadDining)loadDining=Promise.all(['css','js'].map(type=>new Promise((resolve,reject)=>{
  const css=type==='css',tag=document.createElement(css?'link':'script')
@@ -126,7 +155,7 @@ loadDining.then(()=>{
 function diningCard([name,address,category,level,description,source]){
  const item=restaurantInfo[name]
  const route=ext('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(address+', Budapest, Hungary')+'&travelmode=walking','Com arribar-hi')
- const note=item?`<br><br><b style="color:#a3392c">${item[0]} Ft per ${category==='Bars'?'consumició':'persona'}</b><br>${item[1]}<br><br>`:'<br>'
+ const note=item?`${diningPrice(name)}${item[1]}<br><br>`:'<br>'
  const details=({'Cirkusz':'Aneu-hi amb marge si hi ha cua.','à table!':'Una parada ràpida al barri jueu.','New York Café':'Proposta per al 26 a les 8 h. Mireu si hi ha taula per a quatre.','Frici Papa':'Comproveu si serveixen menú el dia de la visita.','Menza':'A prop d’Oktogon. Consulteu si hi ha menú el 28.','ARAZ':'De 12 a 15 h. Comproveu el val abans de sortir.','Bors GasztroBár':'Per menjar dempeus a prop de Szimpla.','Retró Lángos':'A prop de la basílica.','Parades de Vörösmarty':'El 24, fins a les 14 h.','Advent Bazilika':'Setmana de la col farcida fins al dia 25.','FIRST Craft Beer & BBQ':'Pregunteu quines cerveses locals tenen de barril.'})[name]||description
  return [card(name,address+note+details,(item?'<button data-showpin="'+diningKeys.indexOf(name)+'">Veure al mapa</button>':'')+route+map(address,'Google Maps')+(source?ref(source):''),'',level+' · '+category),category]
 }
@@ -158,7 +187,7 @@ if(p==='plats'||p==='locals')body=body.replace('<div class="filters">','<div cla
 if(p==='entrades')body=pending()+body
 main.innerHTML=p==='inici'?body:'<div class="wrap section">'+body+'</div>'
 if(p==='maleta')updateBags()
-if(p==='locals')filter(places.map(diningCard),['Tots','Esmorzar','Dinar','Sopar','Menú','Ràpid','Dempeus','Nadal','Bars','Supermercats'],arg)
+if(p==='locals')filter(places.map(diningCard),['Tots','Esmorzar','Dinar','Sopar','Berenar','Menú','Ràpid','Dempeus','Nadal','Bars','Supermercats'],arg)
 if(p==='locals')initDining()
 if(p==='plats')filter(food.map(([i,n,d,c])=>[card(n,d,'',photo(i,n),c),c]),['Tots','Salat','Dolç'])
 if(p==='transport'){let el=$('#rides');el.oninput=()=>{let n=el.valueAsNumber;$('output').textContent=el.validity.valid&&Number.isInteger(n)?`Per a quatre, ${(n*2000).toLocaleString('ca')} Ft en senzills o 11.000 Ft en abonaments de 24 h. ${n>=6?'Guanya l’abonament.':'Guanyen els senzills.'}`:'Indiqueu entre 0 i 60 viatges.'};el.oninput()}
