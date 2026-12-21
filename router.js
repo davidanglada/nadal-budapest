@@ -185,7 +185,7 @@ const mealDays={
  ['El menú que heu triat','A casa','Feu la compra abans de les 14 h. Trobareu la recepta i les quantitats per a quatre més avall.','#compra'],
  ['Sopar fred de reserva','Compra al matí','Si no trobeu el principal, compreu pa, salami, cogombrets, pogácsa i bejgli. Eviteu dependre d’una botiga oberta al vespre.','#locals-Supermercats']]],
 25:[
-['08.30 h · A casa si feu el tour, o 9 h a Oktogon',
+['08.30 h a casa o 9 h a Oktogon',
  ['Esmorzar a casa','Recomanat','Cafè, fruita i una llesca de bejgli del dia abans. Deixeu gana per al bufet.'],
  ['Starbucks Oktogon','Festiu · 9–18 h','Si preferiu sortir, un cafè i un croissant abans de baixar per Andrássy fins a l’Òpera.','kiraly','Starbucks Oktogon']],
 ['13 h · Barri jueu',
@@ -247,30 +247,30 @@ returnTrip[2]='Sortiu a les 9.15 h si agafeu el bus 100E a Deák Ferenc tér o a
 // Opcions de Nadal. Afegim els avisos al final per conservar les marques locals.
 Object.assign(links,{
  'Civitatis · Budapest':'https://www.civitatis.com/es/budapest/free-tour-budapest/',
- 'Reservar a GuruWalk':'https://www.guruwalk.com/es/walks/46716-free-free-tour-por-la-herencia-judia-con-guias-locales',
+ 'GuruWalk · Barri jueu':'https://www.guruwalk.com/es/walks/46716-free-free-tour-por-la-herencia-judia-con-guias-locales',
  'Civitatis · Barri jueu':'https://www.civitatis.com/es/budapest/tour-barrio-judio/',
  'Posner Bistro':mealSources.posner,'Két Szerecsen':mealSources.ket,'Tüköry':mealSources.tuk
 })
-const generalTour='Civitatis · Budapest', jewishTour='Reservar a GuruWalk'
+const generalTour='Civitatis · Budapest', jewishTour='GuruWalk · Barri jueu'
 const optionalStop=(time,name,desc,buttons)=>[time,name,desc+'<div class="actions">'+buttons+'</div>',null,null,'Opcional']
 const [eve,xmas,buda,bend,baths,flight]=days.map(d=>d[3])
-const tour24='Si heu fet la compra i teniu energia, comproveu quatre places en castellà per a les 15.30 h. Reserveu 2 h 30 min per visitar Pest, amb el Parlament per fora i final a la Gran Sinagoga cap a les 18 h. Consulteu el punt de trobada del bo i arribeu-hi 15 minuts abans. Si el feu, salteu el descans de les 16 h i trieu un sopar senzill.'
-const tour25='Top Budapest Tours · En castellà · 10.30–12.30 h. Reserveu per a quatre adults. Sigueu a les 10.15 h a la plaça Madách, al costat de l’estàtua de Sissi. Busqueu el paraigua blau. Aviseu el guia que dineu a ARAZ a les 13 h. Des de l’última parada prevista, el memorial de Raoul Wallenberg, compteu uns 10–15 minuts a peu fins al restaurant.'
-const tourPending=' · Torn per confirmar'
+const tour24='Quatre adults · En castellà. Sigueu al punt del bo a les 15.15 h. Visita de Pest amb el Parlament per fora i final previst a la Gran Sinagoga cap a les 18 h. Després, torneu al pis per preparar el sopar.'
+const tour25='Top Budapest Tours · En castellà · 10.30–12.30 h. Quatre adults. Sigueu a les 10.15 h a la plaça Madách, al costat de l’estàtua de Sissi. Busqueu el paraigua blau. Aviseu el guia que dineu a ARAZ a les 13 h. Des de l’última parada prevista, el memorial de Raoul Wallenberg, compteu uns 10–15 minuts a peu fins al restaurant.'
+tickets.push(['Free tour de Budapest · Civitatis','Civitatis "free tour" Budapest',generalTour,'Reservat · 15.30–18 h. Consulteu el punt de trobada al bo.'],
+ ['Free tour del barri jueu · GuruWalk','GuruWalk Budapest',jewishTour,'Reservat · 10.30–12.30 h. A les 10.15 h a la plaça Madách, al costat de l’estàtua de Sissi.'])
 reminders[2][2]=reminders[2][2].replace('Sortida a les 11.30 h per arribar bé al Parlament.','Sortiu a les 10.45 h per visitar el parc o a les 11.30 h si aneu directes a dinar.')
 reminders[3][1]='New York Café · 7.30 h'
-reminders.push([24,'Free tour de Budapest · 15.30 h',tour24,'Opcional'+tourPending,generalTour],
- [25,'Barri jueu · GuruWalk · 10.30 h',tour25,'Opcional',jewishTour],
+// Conservem els índexs de les marques locals dels avisos posteriors.
+reminders.length+=2
+reminders.push(
  [26,'Sopar a Posner Bistro','Consulteu taula per a quatre a les 19.30 h.','Opcional','Posner Bistro'],
  [27,'Sopar a Két Szerecsen','Abans de reservar, mireu l’hora de tornada de l’excursió.','Opcional','Két Szerecsen'],
  [28,'Dinar a Tüköry','Demaneu taula a les 12.30 h i el compte a les 13.30 h.','Opcional','Tüköry'])
 eve[2][2]+=' Compartiu un lángos amb formatge i crema agra, salsitxa amb mostassa i un kürtőskalács de canyella amb vi calent.'
-eve[3][2]='El mercat tanca a les 15 h. Si feu el tour, aneu directes al punt del bo. Si descanseu, podeu acostar-vos al pont de les Cadenes abans de tornar.'
-eve.splice(-2,0,optionalStop('15:30','Free tour de Budapest'+tourPending,tour24,ref(generalTour)))
-eve.at(-2)[1]='Alternativa sense tour · Descans al pis'
-xmas[0][1]='Alternativa sense tour · Passeig per Pest'
-xmas.unshift(optionalStop('10:30','Free tour del barri jueu · GuruWalk',tour25,ref(jewishTour)+map('Sissi Statue, Madách Imre tér','Punt de trobada')))
-xmas.splice(3,1,['15:15','Pausa al pis','Descanseu després del bufet i comproveu el moll del creuer.'],['16:30','Andrássy i l’Òpera','Baixeu des d’Oktogon fins a l’Òpera i continueu a peu cap a la Basílica.','Magyar Állami Operaház'])
+eve[3][2]='Sortiu del mercat cap a les 14.40 h per arribar al punt de trobada a les 15.15 h.'
+eve.splice(-2,1,['15:30','Free tour de Budapest · Civitatis',tour24,null,8,'Reservat'])
+xmas[0]=['10:30','Free tour del barri jueu · GuruWalk',tour25,'Sissi Statue, Madách Imre tér',9,'Reservat']
+xmas.splice(2,1,['15:15','Pausa al pis','Descanseu després del bufet i comproveu el moll del creuer.'],['16:30','Andrássy i l’Òpera','Baixeu des d’Oktogon fins a l’Òpera i continueu a peu cap a la Basílica.','Magyar Állami Operaház'])
 const pubLinks=ref('Festa de Nadal')+map('Instant-Fogas','Instant-Fogas')+ref('Szimpla')+map('Szimpla Kert','Szimpla Kert')+navlink('bars','Ruin pubs i cerveses')
 xmas.push(['20:30','Sopar lleuger després del creuer','Adapteu l’hora al desembarcament. Si teniu gana, Posner serveix fins a les 22 h. També podeu picar alguna cosa al pis.'],
  optionalStop('21:30','Ruin pubs · Nit de Nadal a Instant-Fogas','Després del vaixell i de sopar, aneu a <b>Instant-Fogas</b> (Akácfa utca 49–51). La festa de Nadal del 25 té entrada gratuïta. Consulteu el programa abans de sortir. Si preferiu una cervesa entre mobles antics, proveu <b>Szimpla Kert</b> (Kazinczy utca 14) si confirma l’horari festiu. Si hi ha cua, el 28 hi tornem més d’hora.',pubLinks))
@@ -282,7 +282,7 @@ buda.splice(4,0,['11:30','Carrerons de Buda','Passegeu per Úri utca i Tóth Ár
 buda.splice(-2,0,['14:30','Baixada cap al pont de les Cadenes','Aneu directes al punt del bo si el trajecte és llarg.','Széchenyi Lánchíd'])
 buda.splice(-1,1,['18:30','Llums del centre i sopar','Passegeu per Fashion Street si acabeu a prop de Váci utca. Cap a les 19.30 h, sopar a Posner Bistro.','Posner Bistro'],
  optionalStop('21:00','Ruin pubs · Una cervesa abans de l’excursió','Si ahir no hi vau anar, Instant-Fogas té entrada gratuïta fins a les 23 h el 26 i després costa 2.000 Ft per persona. També podeu triar Szimpla Kert si és obert. Feu una visita curta, que demà toca matinar.',pubLinks))
-buda[0][2]+='<p><b>Alternativa si va fallar el tour del 25.</b> Si hi ha torn que acabi abans de les 11.45 h, substituïu el matí de Buda pel tour jueu. Des de Deák, bus 16 al Bastió, dinar ràpid i baixada cap al punt de trobada de les 15.40 h.</p>'+ref('Civitatis · Barri jueu')
+
 bend[3][2]+=' Si les botigues són obertes, busqueu massapà, ornaments nadalencs i ceràmica pintada.'
 bend.push(['19:30','Sopar prop de l’Òpera','Két Szerecsen o Menza segons l’hora de tornada.','Két Szerecsen'])
 baths.splice(1,1,['10:45','Sortida dels banys','Si us quedeu fins a les 11.30 h, salteu el parc i aneu directes a dinar.'],
@@ -303,7 +303,7 @@ let [p,arg]=location.hash.slice(1).split('-');try{arg=decodeURIComponent(arg)}ca
 $('nav').innerHTML=navBP(p)
 let body=''
 if(p==='maleta')body=packing(arg)
-if(p==='avisos')body=alerts()+'<div class="box"><h3>Ja reservat</h3>Misterios y leyendas el 26 a les 16 h, excursió amb castell el 27 i Parlament el 28 a les 14.30 h. Reviseu només els punts de trobada i l’hora de sortida del 27.<div class="actions">'+navlink('entrades','Consultar reserves')+'</div></div>'
+if(p==='avisos')body=alerts()+'<div class="box"><h3>Ja reservat</h3>Free tour de Budapest el 24 a les 15.30 h, barri jueu el 25 a les 10.30 h, Misterios y leyendas el 26 a les 16 h, excursió amb castell el 27 i Parlament el 28 a les 14.30 h. Reviseu només els punts de trobada i l’hora de sortida del 27.<div class="actions">'+navlink('entrades','Consultar reserves')+'</div></div>'
 if(p==='bars')body=bars()
 if(p==='cosmetics')body=beauty()
 if(p==='tapes')body=snacks()
@@ -320,7 +320,7 @@ if(p==='locals')body=title('On menjar i comprar')+diningMap()+'<div class="filte
 if(p==='regals')body=title('Un trosset d’Hongria')+'<p>Marqueu els records comprats en aquest dispositiu. Mireu les botigues de Szentendre el 27 i acabeu les compres el 28 a Vörösmarty.</p>'+grid([['Del rebost',8,0,8],['Artesania',11,8,12]].map(([t,i,a,b])=>`<article>${photo(i)}<div class="pad"><h3>${t}</h3>${gifts.slice(a,b).map(([n,d],j)=>check('gift'+(a+j),'<b>'+n+'</b><br>'+d)).join('')}</div></article>`),'two')+'<div class="actions">'+map('Nagy Vásárcsarnok','Mercat Central')+map('Vörösmarty tér','Mercat de Nadal')+'</div>'
 if(p==='transport')body=transit()
 if(p==='videos')body=title('Budapest en vídeo')+'<p>Obriu cada vídeo sencer o aneu directament a una parada. Per als horaris de 2026 feu servir les fonts oficials.</p>'+grid(videos.map(([id,n,d,parts],i)=>{let url='https://www.youtube.com/watch?v='+id;return card(n,d,ext(url,'▶ YouTube')+parts.filter(([s])=>s).map(([s,t])=>ext(url+'&t='+s+'s',t)).join(''),photo([17,16,14,13,12][i]),['05:50','1:59:45','18:43','59:12','00:32'][i])}),'two')
-if(p==='entrades')body=title('Les entrades')+'<p>Cerqueu la confirmació a Gmail o obriu el web de cada servei. La guia no desa entrades.</p>'+grid(tickets.map(([n,q,k,d],i)=>card(n,d,ticket(i)+ref(k),'',[24,25,25,26,27,28,28,29][i]+' des.')),'two')
+if(p==='entrades')body=title('Les entrades')+'<p>Cerqueu la confirmació a Gmail o obriu el web de cada servei. La guia no desa entrades.</p>'+grid(tickets.map(([n,q,k,d],i)=>card(n,d,ticket(i)+ref(k),'',[24,25,25,26,27,28,28,29,24,25][i]+' des.')),'two')
 if(p==='fonts')body=title('Fonts i fotografies')+'<p>Consulta del 15 de desembre de 2026. Els horaris poden canviar. Per a les reserves preval el comprovant de l’operador.</p><div class="actions">'+Object.keys(links).map(ref).join('')+'</div><h3>Wikimedia Commons</h3><p>Il·lustració de portada generada amb IA. Fotografies redimensionades i comprimides, amb les llicències indicades.</p>'+Object.entries(credits).map(([i,[u,a,l]])=>`<p>${ext(u,'Foto '+i+' · '+a)} · ${l.startsWith('CC')?ext('https://creativecommons.org/licenses/'+l.split(' ')[1].toLowerCase()+'/'+l.split(' ')[2]+'/'+(l.endsWith(' hu')?'hu/':''),l):l}</p>`).join('')
 if(p==='regals')body=body.replace('<div class="grid','<a class="btn dark" href="#cosmetics">Cosmètica hongaresa →</a><div class="grid')
 if(p==='plats'||p==='locals')body=body.replace('<div class="filters">','<div class="actions">'+navlink('tapes')+navlink('bars')+'</div><div class="filters">')
