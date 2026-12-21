@@ -247,19 +247,20 @@ returnTrip[2]='Sortiu a les 9.15 h si agafeu el bus 100E a Deák Ferenc tér o a
 // Opcions de Nadal. Afegim els avisos al final per conservar les marques locals.
 Object.assign(links,{
  'Civitatis · Budapest':'https://www.civitatis.com/es/budapest/free-tour-budapest/',
+ 'Reservar a GuruWalk':'https://www.guruwalk.com/es/walks/46716-free-free-tour-por-la-herencia-judia-con-guias-locales',
  'Civitatis · Barri jueu':'https://www.civitatis.com/es/budapest/tour-barrio-judio/',
  'Posner Bistro':mealSources.posner,'Két Szerecsen':mealSources.ket,'Tüköry':mealSources.tuk
 })
-const generalTour='Civitatis · Budapest', jewishTour='Civitatis · Barri jueu'
+const generalTour='Civitatis · Budapest', jewishTour='Reservar a GuruWalk'
 const optionalStop=(time,name,desc,buttons)=>[time,name,desc+'<div class="actions">'+buttons+'</div>',null,null,'Opcional']
 const [eve,xmas,buda,bend,baths,flight]=days.map(d=>d[3])
 const tour24='Si heu fet la compra i teniu energia, comproveu quatre places en castellà per a les 15.30 h. Reserveu 2 h 30 min per visitar Pest, amb el Parlament per fora i final a la Gran Sinagoga cap a les 18 h. Consulteu el punt de trobada del bo i arribeu-hi 15 minuts abans. Si el feu, salteu el descans de les 16 h i trieu un sopar senzill.'
-const tour25='Busqueu quatre places en castellà per a les 9.30 h o com a màxim les 10 h. El recorregut sobre el gueto i la comunitat jueva dura 2 h 15 min i acaba al centre històric. Confirmeu el punt final i deixeu almenys 45 minuts per arribar a ARAZ. Si no encaixa, feu el passeig de les 10.30 h.'
+const tour25='Top Budapest Tours · En castellà · 10.30–12.30 h. Reserveu per a quatre adults. Sigueu a les 10.15 h a la plaça Madách, al costat de l’estàtua de Sissi. Busqueu el paraigua blau. Aviseu el guia que dineu a ARAZ a les 13 h. Des de l’última parada prevista, el memorial de Raoul Wallenberg, compteu uns 10–15 minuts a peu fins al restaurant.'
 const tourPending=' · Torn per confirmar'
 reminders[2][2]=reminders[2][2].replace('Sortida a les 11.30 h per arribar bé al Parlament.','Sortiu a les 10.45 h per visitar el parc o a les 11.30 h si aneu directes a dinar.')
 reminders[3][1]='New York Café · 7.30 h'
 reminders.push([24,'Free tour de Budapest · 15.30 h',tour24,'Opcional'+tourPending,generalTour],
- [25,'Free tour del barri jueu · Matí',tour25,'Opcional'+tourPending,jewishTour],
+ [25,'Barri jueu · GuruWalk · 10.30 h',tour25,'Opcional',jewishTour],
  [26,'Sopar a Posner Bistro','Consulteu taula per a quatre a les 19.30 h.','Opcional','Posner Bistro'],
  [27,'Sopar a Két Szerecsen','Abans de reservar, mireu l’hora de tornada de l’excursió.','Opcional','Két Szerecsen'],
  [28,'Dinar a Tüköry','Demaneu taula a les 12.30 h i el compte a les 13.30 h.','Opcional','Tüköry'])
@@ -268,7 +269,7 @@ eve[3][2]='El mercat tanca a les 15 h. Si feu el tour, aneu directes al punt del
 eve.splice(-2,0,optionalStop('15:30','Free tour de Budapest'+tourPending,tour24,ref(generalTour)))
 eve.at(-2)[1]='Alternativa sense tour · Descans al pis'
 xmas[0][1]='Alternativa sense tour · Passeig per Pest'
-xmas.unshift(optionalStop('Matí','Free tour del barri jueu'+tourPending,tour25,ref(jewishTour)))
+xmas.unshift(optionalStop('10:30','Free tour del barri jueu · GuruWalk',tour25,ref(jewishTour)+map('Sissi Statue, Madách Imre tér','Punt de trobada')))
 xmas.splice(3,1,['15:15','Pausa al pis','Descanseu després del bufet i comproveu el moll del creuer.'],['16:30','Andrássy i l’Òpera','Baixeu des d’Oktogon fins a l’Òpera i continueu a peu cap a la Basílica.','Magyar Állami Operaház'])
 const pubLinks=ref('Festa de Nadal')+map('Instant-Fogas','Instant-Fogas')+ref('Szimpla')+map('Szimpla Kert','Szimpla Kert')+navlink('bars','Ruin pubs i cerveses')
 xmas.push(['20:30','Sopar lleuger després del creuer','Adapteu l’hora al desembarcament. Si teniu gana, Posner serveix fins a les 22 h. També podeu picar alguna cosa al pis.'],
@@ -281,7 +282,7 @@ buda.splice(4,0,['11:30','Carrerons de Buda','Passegeu per Úri utca i Tóth Ár
 buda.splice(-2,0,['14:30','Baixada cap al pont de les Cadenes','Aneu directes al punt del bo si el trajecte és llarg.','Széchenyi Lánchíd'])
 buda.splice(-1,1,['18:30','Llums del centre i sopar','Passegeu per Fashion Street si acabeu a prop de Váci utca. Cap a les 19.30 h, sopar a Posner Bistro.','Posner Bistro'],
  optionalStop('21:00','Ruin pubs · Una cervesa abans de l’excursió','Si ahir no hi vau anar, Instant-Fogas té entrada gratuïta fins a les 23 h el 26 i després costa 2.000 Ft per persona. També podeu triar Szimpla Kert si és obert. Feu una visita curta, que demà toca matinar.',pubLinks))
-buda[0][2]+='<p><b>Alternativa si va fallar el tour del 25.</b> Si hi ha torn que acabi abans de les 11.45 h, substituïu el matí de Buda pel tour jueu. Des de Deák, bus 16 al Bastió, dinar ràpid i baixada cap al punt de trobada de les 15.40 h.</p>'+ref(jewishTour)
+buda[0][2]+='<p><b>Alternativa si va fallar el tour del 25.</b> Si hi ha torn que acabi abans de les 11.45 h, substituïu el matí de Buda pel tour jueu. Des de Deák, bus 16 al Bastió, dinar ràpid i baixada cap al punt de trobada de les 15.40 h.</p>'+ref('Civitatis · Barri jueu')
 bend[3][2]+=' Si les botigues són obertes, busqueu massapà, ornaments nadalencs i ceràmica pintada.'
 bend.push(['19:30','Sopar prop de l’Òpera','Két Szerecsen o Menza segons l’hora de tornada.','Két Szerecsen'])
 baths.splice(1,1,['10:45','Sortida dels banys','Si us quedeu fins a les 11.30 h, salteu el parc i aneu directes a dinar.'],
